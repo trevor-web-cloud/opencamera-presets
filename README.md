@@ -11,6 +11,7 @@ Built for a repetitive inspection workflow: several pieces of equipment each nee
 - **Long-press** a preset: stores the currently set manual ISO and exposure time into that button, so presets are calibrated on site. Saving is refused while ISO is set to Auto.
 - **+ Add** appends another preset (Box N+1). The count and values persist in the app's preferences.
 - After a preset is applied, the bar **auto-collapses** to a small pill docked below the top toolbar, so it never blocks the preview or the focus point while framing. Since preset10 the pill shows the active preset's name and the currently selected values, e.g. **"Box 4 ISO 100 ·1/50 ▶"**, instead of only a static "Presets ▶" label. Tap the pill to expand the bar again; the **◀** button collapses it manually. The collapsed state persists across restarts.
+- **Landscape layout (preset11):** in landscape the pill docks at the **bottom-left** (above the lock icon, inside the left black bar) and shows only the preset name, e.g. **"Box 4 ▶"** — the current values are already on the info stack. The battery/time/storage/ISO info stack itself is anchored **under the settings icon inside the left black bar** instead of right of the icon column, where its lines overhung the preview and covered the subject's left edge. The calibration banner and "set as base" button move to top-centre in landscape. Portrait and reverse-landscape placement are unchanged. The pill's touch target is also taller (36dp minimum) in both orientations.
 - Scope: a preset stores **ISO + exposure time only** (not white balance, focus, or other settings).
 - **Filename tag (preset7, English-only since preset8):** photos are saved with an English preset tag appended, e.g. `IMG_20261123_120000_Box_2.jpg`, whatever the UI language. A custom preset name is reduced to ASCII, and a name with no ASCII letter falls back to `Box_<index+1>`. The tag is chosen by **value match**: since preset10, whichever preset's stored ISO + exposure time exactly equal the values the photo is taken with gets the tag (the active preset wins when several match) — so dialing a preset's exact values in manually also earns its tag, with no need to tap the preset button first. Values matching no preset get no tag, so a tagged filename is proof of the settings used. Videos and burst sequences are not tagged.
 
@@ -52,16 +53,20 @@ Release APKs are then zipaligned and signed with `apksigner` (signing key not in
 
 ## Changes relative to upstream
 
-Kept deliberately small — 7 files touched, 1 file added:
+Kept deliberately small — 11 files touched, 1 file added:
 
 | File | Change |
 | --- | --- |
-| `app/src/main/java/net/sourceforge/opencamera/ui/PresetBar.java` | **New.** Builds the preset bar/pill, apply/save logic |
-| `app/src/main/java/net/sourceforge/opencamera/ui/MainUI.java` | Hooks the bar and the top pill into `layoutUI()` |
-| `app/src/main/java/net/sourceforge/opencamera/PreferenceKeys.java` | Preference keys for preset count, values, active preset, collapsed state |
-| `app/src/main/res/layout/activity_main.xml` | `preset_bar` scroll view and `preset_pill` button |
+| `app/src/main/java/net/sourceforge/opencamera/ui/PresetBar.java` | **New.** Builds the preset bar/pill, apply/save logic, calibration wizard |
+| `app/src/main/java/net/sourceforge/opencamera/ui/MainUI.java` | Hooks the bar, pill and calibration banner into `layoutUI()` (landscape docks since preset11) |
+| `app/src/main/java/net/sourceforge/opencamera/ui/DrawPreview.java` | Landscape info-stack anchor inside the left black bar (preset11) |
+| `app/src/main/java/net/sourceforge/opencamera/StorageUtils.java` | Preset filename tag by value match (preset7–10) |
+| `app/src/main/java/net/sourceforge/opencamera/MainActivity.java` | Preset bar refresh hook in `updateForSettings()` (preset9) |
+| `app/src/main/java/net/sourceforge/opencamera/PreferenceKeys.java` | Preference keys for preset count, values, active preset, collapsed state, calibration |
+| `app/src/main/res/layout/activity_main.xml` | `preset_bar` scroll view, `preset_pill`, calibration banner/button |
 | `app/src/main/res/values/strings.xml`, `app/src/main/res/values-zh-rTW/strings.xml` | Preset bar strings (English default, Traditional Chinese) |
 | `app/build.gradle`, `app/src/main/AndroidManifest.xml` | Package name `net.sourceforge.opencamera.presets`, fork version names |
+| `gradle.properties` | JVM args for the build environment |
 
 ## Attribution / upstream
 

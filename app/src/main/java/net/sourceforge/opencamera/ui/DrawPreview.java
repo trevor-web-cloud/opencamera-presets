@@ -2362,6 +2362,17 @@ public class DrawPreview {
             }
         }
 
+        // PRESET-11: in normal landscape, anchor the info stack (battery,
+        // time, storage, ISO/exposure) under the settings icon inside the
+        // left black bar. The upstream anchor right of the icon column
+        // makes the lines overhang the preview and cover the subject's
+        // left edge when framing in landscape. Portrait and reverse
+        // landscape keep the upstream placement.
+        if( device_ui_rotation == 0 ) {
+            top_x = (int) (12 * scale_dp + 0.5f);
+            top_y = (int) (68 * scale_dp + 0.5f);
+        }
+
         int battery_x = top_x;
         int battery_y = top_y + (int) (5 * scale_dp + 0.5f);
         int battery_width = (int) (5 * scale_dp + 0.5f); // convert dps to pixels
