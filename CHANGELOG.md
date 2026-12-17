@@ -5,6 +5,12 @@ Dates are Asia/Taipei.
 
 Note (2026-11-28): the GitHub release tags for preset4–preset9 were zero-padded (now v1.56.2-preset04-release … v1.56.2-preset09-release) because GitHub sorts the releases list lexicographically and ranked "preset9" above "preset10". The app versionNames recorded in the headings below are unchanged.
 
+## 1.56.2-preset11-release — 2026-12-17 (versionCode 108)
+
+- Landscape framing fix (on-device report: the time/parameter text blocked the view when shooting in landscape). In normal landscape the battery/time/storage/ISO info stack is now anchored under the settings icon inside the left black bar, instead of right of the icon column where the lines overhung the preview and covered the subject's left edge. The collapsed pill moves to the bottom-left (above the lock icon, inside the black bar) and shows only the preset name, e.g. "Box 4 ▶" — the current values are already on the info stack, and the long label was the widest line of the blocking stack. The calibration banner and "set as base" button move to top-centre in landscape so they clear the relocated stack and the icon column. Portrait and reverse-landscape placement are unchanged.
+- The pill's touch target is taller (36dp minimum height, was ~24dp), addressing occasional taps that did not expand the pill.
+- Security pass: permission set identical to preset10-release, debuggable off, same release key, secret and de-identification scans clean.
+
 ## 1.56.2-preset10-release — 2026-11-27 (versionCode 107)
 
 - Filename tag now chosen by value match across ALL presets, not only the "active" one: if the currently set ISO + exposure time exactly match a preset's stored values, that preset's tag is used (the active preset wins when several match). Previously, dialing a preset's exact values in manually — without tapping that preset's button, so another preset stayed "active" — produced no tag even though the photo was taken with that preset's values (on-device report: values matching Box 4 got no `_Box_4` tag). Values matching no preset still produce no tag.

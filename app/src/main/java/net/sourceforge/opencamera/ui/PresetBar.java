@@ -240,10 +240,13 @@ public class PresetBar {
             pill.setAllCaps(false);
             pill.setTextColor(Color.WHITE);
             pill.setTextSize(13);
-            pill.setMinHeight(0);
-            pill.setMinimumHeight(0);
+            // PRESET-11: taller touch target (was ~24dp, taps sometimes
+            // missed and the pill did not expand)
+            int pill_min_height = (int)(36 * scale + 0.5f);
+            pill.setMinHeight(pill_min_height);
+            pill.setMinimumHeight(pill_min_height);
             int pad_x = (int)(10 * scale + 0.5f);
-            int pad_y = (int)(3 * scale + 0.5f);
+            int pad_y = (int)(7 * scale + 0.5f);
             pill.setPadding(pad_x, pad_y, pad_x, pad_y);
             GradientDrawable bg = new GradientDrawable();
             bg.setCornerRadius(8 * scale);
@@ -256,7 +259,13 @@ public class PresetBar {
             int active = prefs.getInt(PreferenceKeys.PresetActivePreferenceKey, -1);
             String pill_label = activity.getString(R.string.preset_pill).replace("▶", "").trim();
             String head = (active >= 0 && active < getPresetCount(prefs)) ? getPresetName(activity, prefs, active) : pill_label;
-            pill.setText(head + " " + describeCurrent(activity, prefs) + " ▶");
+            // PRESET-11: in normal landscape the pill shows only the preset
+            // name - the current ISO/exposure values are already on the
+            // info stack above it, and the long label overhung the preview.
+            if( activity.getSystemOrientation() == MainActivity.SystemOrientation.LANDSCAPE )
+                pill.setText(head + " ▶");
+            else
+                pill.setText(head + " " + describeCurrent(activity, prefs) + " ▶");
             pill.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

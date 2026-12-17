@@ -633,42 +633,79 @@ public class MainUI {
                     // top toolbar (in the black band above the preview in
                     // portrait); visibility of bar vs pill is handled by
                     // PresetBar.refreshVisibility()
+                    // PRESET-11: in normal landscape the pill instead docks at
+                    // the bottom-left, above the lock icon inside the left
+                    // black bar - at the top it joined the time/storage/ISO
+                    // info stack and covered the subject's left edge. The
+                    // calibration banner and rebase button move to top-centre
+                    // in landscape so they clear the relocated info stack
+                    // (see DrawPreview) and the left icon column.
+                    boolean preset_landscape = system_orientation == MainActivity.SystemOrientation.LANDSCAPE;
                     View preset_pill = main_activity.findViewById(R.id.preset_pill);
                     if( preset_pill != null ) {
                         RelativeLayout.LayoutParams pill_layoutParams = (RelativeLayout.LayoutParams)preset_pill.getLayoutParams();
                         pill_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT, RelativeLayout.TRUE);
                         pill_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_RIGHT, 0);
-                        pill_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_TOP, RelativeLayout.TRUE);
-                        pill_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 0);
-                        int pill_margin_top = (int)(72 * scale + 0.5f);
+                        pill_layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL, 0);
                         int pill_margin_left = (int)(8 * scale + 0.5f);
-                        pill_layoutParams.setMargins(pill_margin_left, pill_margin_top, 0, 0);
+                        if( preset_landscape ) {
+                            pill_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_TOP, 0);
+                            pill_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, RelativeLayout.TRUE);
+                            int pill_margin_bottom = (int)(64 * scale + 0.5f);
+                            pill_layoutParams.setMargins(pill_margin_left, 0, 0, pill_margin_bottom + navigation_gap);
+                        }
+                        else {
+                            pill_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_TOP, RelativeLayout.TRUE);
+                            pill_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 0);
+                            int pill_margin_top = (int)(72 * scale + 0.5f);
+                            pill_layoutParams.setMargins(pill_margin_left, pill_margin_top, 0, 0);
+                        }
                         preset_pill.setLayoutParams(pill_layoutParams);
                     }
                     // PRESET-5: calibration banner docked below the pill
+                    // (PRESET-11: top-centre in landscape, see above)
                     View calib_banner = main_activity.findViewById(R.id.calib_banner);
                     if( calib_banner != null ) {
                         RelativeLayout.LayoutParams banner_layoutParams = (RelativeLayout.LayoutParams)calib_banner.getLayoutParams();
-                        banner_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT, RelativeLayout.TRUE);
                         banner_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_RIGHT, 0);
                         banner_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_TOP, RelativeLayout.TRUE);
                         banner_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 0);
-                        int banner_margin_top = (int)(116 * scale + 0.5f);
-                        int banner_margin_left = (int)(8 * scale + 0.5f);
-                        banner_layoutParams.setMargins(banner_margin_left, banner_margin_top, 0, 0);
+                        if( preset_landscape ) {
+                            banner_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT, 0);
+                            banner_layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL, RelativeLayout.TRUE);
+                            int banner_margin_top = (int)(8 * scale + 0.5f);
+                            banner_layoutParams.setMargins(0, banner_margin_top, 0, 0);
+                        }
+                        else {
+                            banner_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT, RelativeLayout.TRUE);
+                            banner_layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL, 0);
+                            int banner_margin_top = (int)(116 * scale + 0.5f);
+                            int banner_margin_left = (int)(8 * scale + 0.5f);
+                            banner_layoutParams.setMargins(banner_margin_left, banner_margin_top, 0, 0);
+                        }
                         calib_banner.setLayoutParams(banner_layoutParams);
                     }
                     // PRESET-6: "set as base" button docked below the banner
+                    // (PRESET-11: top-centre below the banner in landscape)
                     View calib_rebase = main_activity.findViewById(R.id.calib_rebase);
                     if( calib_rebase != null ) {
                         RelativeLayout.LayoutParams rebase_layoutParams = (RelativeLayout.LayoutParams)calib_rebase.getLayoutParams();
-                        rebase_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT, RelativeLayout.TRUE);
                         rebase_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_RIGHT, 0);
                         rebase_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_TOP, RelativeLayout.TRUE);
                         rebase_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, 0);
-                        int rebase_margin_top = (int)(208 * scale + 0.5f);
-                        int rebase_margin_left = (int)(8 * scale + 0.5f);
-                        rebase_layoutParams.setMargins(rebase_margin_left, rebase_margin_top, 0, 0);
+                        if( preset_landscape ) {
+                            rebase_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT, 0);
+                            rebase_layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL, RelativeLayout.TRUE);
+                            int rebase_margin_top = (int)(72 * scale + 0.5f);
+                            rebase_layoutParams.setMargins(0, rebase_margin_top, 0, 0);
+                        }
+                        else {
+                            rebase_layoutParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT, RelativeLayout.TRUE);
+                            rebase_layoutParams.addRule(RelativeLayout.CENTER_HORIZONTAL, 0);
+                            int rebase_margin_top = (int)(208 * scale + 0.5f);
+                            int rebase_margin_left = (int)(8 * scale + 0.5f);
+                            rebase_layoutParams.setMargins(rebase_margin_left, rebase_margin_top, 0, 0);
+                        }
                         calib_rebase.setLayoutParams(rebase_layoutParams);
                     }
                     PresetBar.refreshVisibility(main_activity);
