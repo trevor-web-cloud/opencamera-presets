@@ -1,6 +1,6 @@
 # Open Camera Presets (fork)
 
-A fork of **Open Camera 1.56.2** that adds an on-screen **preset bar** for quickly applying ISO + exposure-time combinations while shooting.
+A fork of **Open Camera 1.57.1** that adds an on-screen **preset bar** for quickly applying ISO + exposure-time combinations while shooting.
 
 Built for a repetitive inspection workflow: several pieces of equipment each need a known manual ISO / shutter-speed pair, and switching through the exposure popup menu for every shot is too slow. With this fork, each combination is one tap away.
 
@@ -74,7 +74,7 @@ This project is a derivative work of **Open Camera**, developed by **Mark Harman
 
 - Upstream website: https://opencamera.org.uk/
 - Upstream source: https://sourceforge.net/projects/opencamera/ (git: `https://git.code.sf.net/p/opencamera/code`)
-- Base version: **1.56.2**, upstream commit `0dd4cbe78872df2c6e4eb6cee3fb0d5637b0f52e`
+- Base version: **1.57.1**, upstream commit `f8e19e4ec2e4069c3802c44fbaf2960872101e98` (preset1–preset11 were based on 1.56.2, commit `0dd4cbe78872df2c6e4eb6cee3fb0d5637b0f52e`)
 - Open Camera is © 2013–2026 Mark Harman and is released under the **GNU General Public License v3 or later** (see `gpl-3.0.txt`). This fork is distributed under the same license. All upstream copyright and license notices are preserved unchanged.
 - Icons from Google's Material Design icons (Apache License 2.0) and the AndroidX/Jetpack libraries (Apache License 2.0), as in upstream.
 

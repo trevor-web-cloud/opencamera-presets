@@ -67,7 +67,7 @@ public class PresetBar {
             return activity.getString(R.string.preset_not_set_label);
         String iso = prefs.getString(PreferenceKeys.PresetISOPreferenceKeyPrefix + index, CameraController.ISO_DEFAULT);
         long exposure_time = prefs.getLong(PreferenceKeys.PresetExposureTimePreferenceKeyPrefix + index, CameraController.EXPOSURE_TIME_DEFAULT);
-        String exp_string = activity.getPreview() != null ? activity.getPreview().getExposureTimeString(exposure_time) : "";
+        String exp_string = activity.getPreview() != null ? activity.getPreview().getExposureTimeString(exposure_time, true) : "";
         return "ISO " + iso + " ·" + exp_string;
     }
 
@@ -80,7 +80,7 @@ public class PresetBar {
     private static String describeCurrent(MainActivity activity, SharedPreferences prefs) {
         String iso = prefs.getString(PreferenceKeys.ISOPreferenceKey, CameraController.ISO_DEFAULT);
         long exposure_time = prefs.getLong(PreferenceKeys.ExposureTimePreferenceKey, CameraController.EXPOSURE_TIME_DEFAULT);
-        String exp_string = activity.getPreview() != null ? activity.getPreview().getExposureTimeString(exposure_time) : "";
+        String exp_string = activity.getPreview() != null ? activity.getPreview().getExposureTimeString(exposure_time, true) : "";
         return "ISO " + iso + " ·" + exp_string;
     }
 
@@ -426,7 +426,7 @@ public class PresetBar {
             Log.d(TAG, "calibration re-based: iso=" + iso + " exposure_time=" + exposure_time);
         applyCalibStep(activity);
         if( activity.getPreview() != null ) {
-            String exp_string = activity.getPreview().getExposureTimeString(exposure_time);
+            String exp_string = activity.getPreview().getExposureTimeString(exposure_time, true);
             activity.getPreview().showToast(null, activity.getString(R.string.preset_calib_rebased_toast, iso, exp_string), 0, true);
         }
     }
@@ -469,7 +469,7 @@ public class PresetBar {
         String iso = prefs.getString(PreferenceKeys.PresetCalibBaseISOPreferenceKey, CameraController.ISO_DEFAULT);
         long base_exposure = prefs.getLong(PreferenceKeys.PresetCalibBaseExposurePreferenceKey, CameraController.EXPOSURE_TIME_DEFAULT);
         long exposure_time = Math.max(1L, Math.round(base_exposure * CALIB_FACTORS[step]));
-        String exp_string = activity.getPreview() != null ? activity.getPreview().getExposureTimeString(exposure_time) : "";
+        String exp_string = activity.getPreview() != null ? activity.getPreview().getExposureTimeString(exposure_time, true) : "";
         String[] step_labels = activity.getResources().getStringArray(R.array.preset_calib_step_labels);
         String step_label = step < step_labels.length ? step_labels[step] : "";
         float scale = activity.getResources().getDisplayMetrics().density;

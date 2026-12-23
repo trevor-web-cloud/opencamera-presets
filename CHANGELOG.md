@@ -1,9 +1,14 @@
 # Changelog
 
-All notable changes to this fork. Upstream base: Open Camera 1.56.2 (commit 0dd4cbe).
+All notable changes to this fork. Upstream base: Open Camera 1.57.1 (commit f8e19e4) since preset12; preset1–preset11 were based on 1.56.2 (commit 0dd4cbe).
 Dates are Asia/Taipei.
 
 Note (2026-11-28): the GitHub release tags for preset4–preset9 were zero-padded (now v1.56.2-preset04-release … v1.56.2-preset09-release) because GitHub sorts the releases list lexicographically and ranked "preset9" above "preset10". The app versionNames recorded in the headings below are unchanged.
+
+## 1.57.1-preset12-release — 2026-12-24 (versionCode 109)
+
+- Upstream sync: rebased the fork's 12 commits from Open Camera 1.56.2 onto **1.57.1** (upstream commit f8e19e4, 97 upstream commits). Only one merge conflict (manifest version lines); all fork hook points (preset bar/pill, landscape info-stack anchor, filename tag, live refresh, calibration wizard) carried over unchanged. Upstream changes include targeting Android 17 (compile/target SDK 37), Gradle 9 / AGP 9.5.3, appcompat 1.8.0, and test-suite migration; no new permissions.
+- Security pass: permission set identical to preset11-release, debuggable off, same release key, secret and de-identification scans clean.
 
 ## 1.56.2-preset11-release — 2026-12-17 (versionCode 108)
 
